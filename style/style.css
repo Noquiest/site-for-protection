@@ -1,0 +1,535 @@
+/* =========================================
+   0. БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ
+   ========================================= */
+:root {
+    --bg-main: #FAF6F0;       /* Тёплый кремовый фон */
+    --bg-white: #FFFFFF;      /* Белый фон для карточек и блоков */
+    --text-dark: #2C1E16;     /* Основной тёмно-коричневый текст */
+    --text-muted: #6E5D53;    /* Приглушённый текст для описаний */
+    --accent: #C86D51;        /* Акцентный терракотовый цвет */
+    --accent-hover: #A8553C;  /* Цвет кнопки при наведении */
+    --border: #E6DDD3;        /* Цвет тонких рамок */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Кнопки */
+.btn, .btn-secondary {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn {
+    background-color: var(--accent);
+    color: #FFFFFF;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent);
+    color: #FFFFFF;
+}
+
+/* =========================================
+   1. ШАПКА САЙТА (HEADER)
+   ========================================= */
+.header {
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.nav-list {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-list a {
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+    color: var(--accent);
+}
+
+/* =========================================
+   2. ПЕРВЫЙ ЭКРАН (HERO)
+   ========================================= */
+.hero {
+    padding: 70px 0;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    background-color: var(--border); /* Заглушка, если картинка ещё не загружена */
+}
+
+/* =========================================
+   3. ПРЕИМУЩЕСТВА (FEATURES)
+   ========================================= */
+.features {
+    padding: 70px 0;
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.feature-card {
+    padding: 24px;
+    background-color: var(--bg-main);
+    border-radius: 12px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   4. ХИТЫ МЕНЮ (MENU-HITS)
+   ========================================= */
+.menu-hits {
+    padding: 70px 0;
+    text-align: center;
+}
+
+.menu-hits h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.menu-hits > .container > p {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.product-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    background-color: var(--border);
+}
+
+.product-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.product-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex-grow: 1; /* Выравнивает цены по нижнему краю карточек */
+}
+
+.product-card .price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* =========================================
+   5. БЛОК О НАС (ABOUT-PREVIEW)
+   ========================================= */
+.about-preview {
+    padding: 70px 0;
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border);
+}
+
+.about-preview .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    background-color: var(--border);
+}
+
+.about-content h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.about-content p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   6. ПОДВАЛ САЙТА (FOOTER)
+   ========================================= */
+.footer {
+    background-color: var(--text-dark);
+    color: #FAF6F0;
+    padding: 60px 0 30px;
+}
+
+.footer .container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer .logo {
+    color: #FFFFFF;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer h4 {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.footer p, .footer li {
+    font-size: 14px;
+    color: #B8A99E;
+    margin-bottom: 8px;
+    max-width: 70%;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    grid-column: 1 / -1; /* Растягиваем копирайт на всю ширину сетки */
+    text-align: center;
+    padding-top: 24px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* =========================================
+   7. АДАПТИВ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   ========================================= */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-list {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero .container,
+    .about-preview .container,
+    .cards-grid,
+    .footer .container {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+}
+/* =========================================
+   8. СТИЛИ ДЛЯ ВНУТРЕННИХ СТРАНИЦ
+   ========================================= */
+
+/* Шапка внутренних страниц */
+.page-header {
+    padding: 50px 0;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Страница Меню */
+.menu-section {
+    padding: 60px 0;
+}
+
+.menu-section h2 {
+    font-size: 26px;
+    margin: 40px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+}
+
+.menu-section h2:first-child {
+    margin-top: 0;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-item {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-item h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.menu-item .volume {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+.menu-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.menu-item .price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* Страница Акции */
+.events-section {
+    padding: 60px 0;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--bg-main);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    align-self: flex-start;
+}
+
+/* Страница Контакты и Форма */
+.contacts-section {
+    padding: 60px 0;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.contact-info h2,
+.contact-form-box h2 {
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+.info-block {
+    margin-bottom: 24px;
+}
+
+.info-block h3 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.contact-form-box {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 16px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    background-color: var(--bg-main);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Адаптив для контактов */
+@media (max-width: 768px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+    .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
