@@ -636,6 +636,13 @@ img {
         grid-template-columns: 1fr;
     }
 
+    .footer-nav ul {
+        grid-template-columns: repeat(5, max-content);
+        grid-template-rows: 1fr;
+        grid-auto-flow: row;
+        gap: 10%;
+    }
+
     /* ---------- 9.3 Главная (и общие блоки других страниц) ---------- */
     .hero .container,
     .about-preview .container,
