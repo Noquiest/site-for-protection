@@ -1,6 +1,24 @@
-/* =========================================
-   0. БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ
-   ========================================= */
+/* =========================================================
+   СОДЕРЖАНИЕ
+
+   0. БАЗОВЫЕ НАСТРОЙКИ
+   1. ШАПКА (HEADER)
+   2. ПОДВАЛ (FOOTER)
+   3. ГЛАВНАЯ СТРАНИЦА (index.html)
+   4. СТРАНИЦА «МЕНЮ» (menu.html)
+   5. СТРАНИЦА «О НАС» (about.html)
+   6. СТРАНИЦА «АКЦИИ» (events.html)
+   7. СТРАНИЦА «КОНТАКТЫ» (contacts.html)
+   8. СТРАНИЦА «БЛАГОДАРНОСТЬ» (thanks.html)
+   9. АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+   ========================================================= */
+
+
+/* =========================================================
+   0. БАЗОВЫЕ НАСТРОЙКИ
+   ========================================================= */
+
+/* ---------- 0.1 Переменные (цветовая палитра) ---------- */
 :root {
     --bg-main: #FAF6F0;       /* Тёплый кремовый фон */
     --bg-white: #FFFFFF;      /* Белый фон для карточек и блоков */
@@ -11,6 +29,7 @@
     --border: #E6DDD3;        /* Цвет тонких рамок */
 }
 
+/* ---------- 0.2 Сброс стилей и типографика ---------- */
 * {
     margin: 0;
     padding: 0;
@@ -38,14 +57,16 @@ img {
     display: block;
 }
 
+/* ---------- 0.3 Контейнер ---------- */
 .container {
     max-width: 1140px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-/* Кнопки */
-.btn, .btn-secondary {
+/* ---------- 0.4 Кнопки ---------- */
+.btn,
+.btn-secondary {
     display: inline-block;
     padding: 12px 26px;
     border-radius: 8px;
@@ -73,9 +94,32 @@ img {
     color: #FFFFFF;
 }
 
-/* =========================================
-   1. ШАПКА САЙТА (HEADER)
-   ========================================= */
+/* ---------- 0.5 Заголовок внутренних страниц ----------
+   Общий блок для страниц: меню, о нас, акции, контакты */
+.page-header {
+    padding: 50px 0;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   1. ШАПКА (HEADER) 
+   ========================================================= */
+
+/* ---------- 1.1 Контейнер шапки ---------- */
 .header {
     background-color: var(--bg-main);
     border-bottom: 1px solid var(--border);
@@ -88,12 +132,14 @@ img {
     align-items: center;
 }
 
+/* ---------- 1.2 Логотип (также используется в футере) ---------- */
 .logo {
     font-size: 22px;
     font-weight: 800;
     color: var(--text-dark);
 }
 
+/* ---------- 1.3 Навигация ---------- */
 .nav-list {
     display: flex;
     gap: 28px;
@@ -109,9 +155,80 @@ img {
     color: var(--accent);
 }
 
-/* =========================================
-   2. ПЕРВЫЙ ЭКРАН (HERO)
-   ========================================= */
+
+/* =========================================================
+   2. ПОДВАЛ (FOOTER)
+   ========================================================= */
+
+/* ---------- 2.1 Контейнер подвала ---------- */
+.footer {
+    background-color: var(--text-dark);
+    color: #FAF6F0;
+    padding: 60px 0 30px;
+}
+
+.footer .container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+
+/* ---------- 2.2 Общие стили текста и ссылок ---------- */
+.footer .logo {
+    color: #FFFFFF;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer h4 {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.footer p,
+.footer li {
+    font-size: 14px;
+    color: #B8A99E;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+/* ---------- 2.3 Блок «О кофейне» ---------- */
+.footer-info p {
+    max-width: 75%;
+}
+
+/* ---------- 2.4 Навигация по страницам ---------- */
+.footer-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content); /* Создаём 2 колонки по ширине текста */
+    grid-template-rows: repeat(3, auto);           /* По 3 строки в каждой колонке */
+    grid-auto-flow: column;                        /* Заполняем сверху вниз, затем вправо */
+    column-gap: 32px;                              /* Расстояние между колонками */
+}
+
+.footer-nav a {
+    white-space: nowrap; /* Запрещает перенос «О нас» на две строки */
+}
+
+/* ---------- 2.5 Нижняя строка с копирайтом ---------- */
+.footer-bottom {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: 24px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================================================
+   3. ГЛАВНАЯ СТРАНИЦА (index.html)
+   ========================================================= */
+
+/* ---------- 3.1 Первый экран (hero) ---------- */
 .hero {
     padding: 70px 0;
 }
@@ -148,9 +265,8 @@ img {
     background-color: var(--border); /* Заглушка, если картинка ещё не загружена */
 }
 
-/* =========================================
-   3. ПРЕИМУЩЕСТВА (FEATURES)
-   ========================================= */
+/* ---------- 3.2 Преимущества (features) ----------
+   Блок также используется на странице «О нас» («Кофейня в цифрах») */
 .features {
     padding: 70px 0;
     background-color: var(--bg-white);
@@ -186,9 +302,8 @@ img {
     color: var(--text-muted);
 }
 
-/* =========================================
-   4. ХИТЫ МЕНЮ (MENU-HITS)
-   ========================================= */
+/* ---------- 3.3 Хиты меню (menu-hits) ----------
+   Сетка и карточки также используются на странице «Акции» */
 .menu-hits {
     padding: 70px 0;
     text-align: center;
@@ -223,7 +338,7 @@ img {
 
 .product-card img {
     width: 100%;
-    height: 200px;
+    height: 350px;
     object-fit: cover;
     border-radius: 8px;
     margin-bottom: 16px;
@@ -248,9 +363,8 @@ img {
     color: var(--accent);
 }
 
-/* =========================================
-   5. БЛОК О НАС (ABOUT-PREVIEW)
-   ========================================= */
+/* ---------- 3.4 Блок «О нас» (about-preview) ----------
+   Блок также используется на странице «О нас» («С чего всё начиналось») */
 .about-preview {
     padding: 70px 0;
     background-color: var(--bg-white);
@@ -282,109 +396,12 @@ img {
     margin-bottom: 24px;
 }
 
-/* =========================================
-   6. ПОДВАЛ САЙТА (FOOTER)
-   ========================================= */
-.footer {
-    background-color: var(--text-dark);
-    color: #FAF6F0;
-    padding: 60px 0 30px;
-}
 
-.footer .container {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 40px;
-}
+/* =========================================================
+   4. СТРАНИЦА «МЕНЮ» (menu.html)
+   ========================================================= */
 
-.footer .logo {
-    color: #FFFFFF;
-    display: inline-block;
-    margin-bottom: 12px;
-}
-
-.footer h4 {
-    margin-bottom: 16px;
-    font-size: 16px;
-}
-
-.footer p, .footer li {
-    font-size: 14px;
-    color: #B8A99E;
-    margin-bottom: 8px;
-    max-width: 70%;
-}
-
-.footer a:hover {
-    color: var(--accent);
-}
-
-.footer-bottom {
-    grid-column: 1 / -1; /* Растягиваем копирайт на всю ширину сетки */
-    text-align: center;
-    padding-top: 24px;
-    margin-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.footer-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-
-/* =========================================
-   7. АДАПТИВ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
-   ========================================= */
-@media (max-width: 768px) {
-    .header .container {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .nav-list {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero .container,
-    .about-preview .container,
-    .cards-grid,
-    .footer .container {
-        grid-template-columns: 1fr;
-    }
-
-    .features-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .hero-content h1 {
-        font-size: 32px;
-    }
-}
-/* =========================================
-   8. СТИЛИ ДЛЯ ВНУТРЕННИХ СТРАНИЦ
-   ========================================= */
-
-/* Шапка внутренних страниц */
-.page-header {
-    padding: 50px 0;
-    background-color: var(--bg-white);
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-}
-
-.page-header h1 {
-    font-size: 36px;
-    margin-bottom: 12px;
-}
-
-.page-header p {
-    color: var(--text-muted);
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-/* Страница Меню */
+/* ---------- 4.1 Секция меню и заголовки категорий ---------- */
 .menu-section {
     padding: 60px 0;
 }
@@ -400,12 +417,14 @@ img {
     margin-top: 0;
 }
 
+/* ---------- 4.2 Список позиций ---------- */
 .menu-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
+/* ---------- 4.3 Карточка позиции ---------- */
 .menu-item {
     background-color: var(--bg-white);
     border: 1px solid var(--border);
@@ -441,11 +460,31 @@ img {
     white-space: nowrap;
 }
 
-/* Страница Акции */
+
+/* =========================================================
+   5. СТРАНИЦА «О НАС» (about.html)
+   Страница целиком собрана из общих блоков:
+   ========================================================= */
+
+/* ---------- 5.1 Заголовок страницы → см. 0.5 ---------- */
+
+/* ---------- 5.2 История («С чего всё начиналось») → см. 3.4 ---------- */
+
+/* ---------- 5.3 Кофейня в цифрах → см. 3.2 ---------- */
+
+
+/* =========================================================
+   6. СТРАНИЦА «АКЦИИ» (events.html)
+   ========================================================= */
+
+/* ---------- 6.1 Секция акций ---------- */
 .events-section {
     padding: 60px 0;
 }
 
+/* ---------- 6.2 Карточки акций → сетка и карточки см. 3.3 ---------- */
+
+/* ---------- 6.3 Бейдж над заголовком карточки ---------- */
 .badge {
     display: inline-block;
     background-color: var(--bg-main);
@@ -459,7 +498,12 @@ img {
     align-self: flex-start;
 }
 
-/* Страница Контакты и Форма */
+
+/* =========================================================
+   7. СТРАНИЦА «КОНТАКТЫ» (contacts.html)
+   ========================================================= */
+
+/* ---------- 7.1 Секция и двухколонная сетка ---------- */
 .contacts-section {
     padding: 60px 0;
 }
@@ -476,6 +520,7 @@ img {
     margin-bottom: 24px;
 }
 
+/* ---------- 7.2 Левая колонка: информация ---------- */
 .info-block {
     margin-bottom: 24px;
 }
@@ -486,6 +531,7 @@ img {
     margin-bottom: 6px;
 }
 
+/* ---------- 7.3 Правая колонка: форма бронирования ---------- */
 .contact-form-box {
     background-color: var(--bg-white);
     border: 1px solid var(--border);
@@ -523,13 +569,96 @@ img {
     border-color: var(--accent);
 }
 
-/* Адаптив для контактов */
+
+/* =========================================================
+   8. СТРАНИЦА «БЛАГОДАРНОСТЬ» (thanks.html)
+   ========================================================= */
+
+/* ---------- 8.1 Секция и карточка ---------- */
+.thanks-section {
+    padding: 90px 0;
+}
+
+.thanks-box {
+    max-width: 580px;
+    margin: 0 auto;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+}
+
+/* ---------- 8.2 Иконка, заголовок и текст ---------- */
+.thanks-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.thanks-box h1 {
+    font-size: 30px;
+    margin-bottom: 14px;
+}
+
+.thanks-box p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* ---------- 8.3 Кнопки ---------- */
+.thanks-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   9. АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+   ========================================================= */
 @media (max-width: 768px) {
-    .contacts-grid {
+
+    /* ---------- 9.1 Хедер ---------- */
+    .header .container {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-list {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* ---------- 9.2 Футер ---------- */
+    .footer .container {
         grid-template-columns: 1fr;
     }
+
+    /* ---------- 9.3 Главная (и общие блоки других страниц) ---------- */
+    .hero .container,
+    .about-preview .container,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    /* ---------- 9.4 Меню ---------- */
     .menu-item {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    /* ---------- 9.5 Контакты ---------- */
+    .contacts-grid {
+        grid-template-columns: 1fr;
     }
 }
