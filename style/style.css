@@ -419,8 +419,8 @@ img {
 
 /* ---------- 4.2 Список позиций ---------- */
 .menu-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
 }
 
@@ -429,11 +429,21 @@ img {
     background-color: var(--bg-white);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 20px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.menu-item img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.menu-item-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px 20px 10px;
 }
 
 .menu-item h3 {
@@ -445,7 +455,7 @@ img {
     font-size: 13px;
     font-weight: 400;
     color: var(--text-muted);
-    margin-left: 8px;
+    white-space: nowrap;
 }
 
 .menu-item p {
@@ -457,7 +467,7 @@ img {
     font-size: 18px;
     font-weight: 700;
     color: var(--accent);
-    white-space: nowrap;
+    padding: 0px 20px 20px;
 }
 
 
@@ -661,9 +671,8 @@ img {
     }
 
     /* ---------- 9.4 Меню ---------- */
-    .menu-item {
-        flex-direction: column;
-        align-items: flex-start;
+    .menu-list {
+        grid-template-columns: 1fr;
     }
 
     /* ---------- 9.5 Контакты ---------- */
